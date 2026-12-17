@@ -137,7 +137,10 @@
       if (via === "mail") {
         location.href = "mailto:agssarl237@gmail.com?subject=" + encodeURIComponent(form.dataset.subject || "Demande depuis le site") + "&body=" + encodeURIComponent(msg);
       } else {
-        window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        var a = document.createElement("a");
+        a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        a.target = "_blank"; a.rel = "noopener";
+        document.body.appendChild(a); a.click(); a.remove();
       }
     });
   });
