@@ -686,3 +686,40 @@ ul.offer{list-style:none;margin:0}
 .faces figcaption b{display:block;color:#fff;font-size:16px;font-weight:800;font-stretch:82%}
 .faces figure::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,transparent,rgba(11,22,38,.75));z-index:1}
 .composer.review{margin-top:28px;background:var(--mist)}
+
+/* ---------- Associés ---------- */
+.team .t-p{grid-column:span 3;aspect-ratio:4/5}
+.zones{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.zones ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.zones li b{display:block;font-size:18px;font-weight:800;font-stretch:82%;margin-bottom:6px}
+.zones li span{color:var(--ink-soft);font-size:14.5px;line-height:1.55}
+.faces-grid{grid-column:2/4;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faces-grid figure{aspect-ratio:1/1}
+.rep{font-size:13px;font-weight:600;color:var(--sand);margin:10px 0 4px}
+.duo-terrain{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo-terrain figure{margin:0;aspect-ratio:3/4}
+.duo-terrain img{width:100%;height:100%;object-fit:cover}
+.rep-card{display:grid;grid-template-columns:120px 1fr auto;gap:28px;align-items:center;background:var(--mist);border-radius:22px;padding:22px 30px 22px 22px}
+.rep-card img{width:120px;height:120px;border-radius:16px;object-fit:cover}
+.rep-card h3{font-size:26px;margin:6px 0 6px}
+.rep-card p{color:var(--ink-soft)}
+.people-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{display:flex;flex-direction:column;gap:4px}
+.pc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-bottom:12px;background:var(--ink-2)}
+.pc b{font-size:18px;font-weight:800;font-stretch:82%}
+.pc span{font-size:14px;color:var(--ink-soft)}
+@media (max-width:900px){
+  .team .t-p{grid-column:span 1}
+  .team .t-ter{grid-column:1/-1;aspect-ratio:1/1}
+  .zones ul,.people-cards{grid-template-columns:1fr 1fr;gap:20px}
+  .faces-grid{grid-column:1/-1;grid-row:auto}
+  .rep-card{grid-template-columns:84px 1fr;padding:18px}
+  .rep-card img{width:84px;height:84px}
+  .rep-card .btn{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .team .t-p figcaption span{display:none}
+  .team .t-p figcaption b{font-size:15px;line-height:1.15}
+  .faces-grid figcaption{font-size:0}
+  .faces-grid figcaption b{font-size:14px;line-height:1.15}
+}
