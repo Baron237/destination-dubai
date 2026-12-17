@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aliglobalservice.com/sitemap.xml
