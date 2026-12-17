@@ -5,6 +5,9 @@
 
   var WA_NUMBER = "237657240163";   // WhatsApp principal (Douala)
   var OPEN_H = 8, CLOSE_H = 18;     // horaires, heure de Douala
+  var OPEN_DAYS = [1, 2, 3, 4, 5, 6]; // 0 = dimanche … 6 = samedi : jours d'ouverture (À CONFIRMER)
+  // Jours fériés fixes au Cameroun (MM-JJ). Les fêtes religieuses à date variable sont à ajouter chaque année.
+  var HOLIDAYS = ["01-01", "02-11", "05-01", "05-20", "08-15", "12-25"];
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   var html = document.documentElement;
@@ -63,7 +66,11 @@
   function tick() {
     document.querySelectorAll("[data-clock]").forEach(function (el) { el.textContent = fmt(el.dataset.clock, { o: { hour: "2-digit", minute: "2-digit" } }) || "--:--"; });
     var h = parseInt(fmt("Africa/Douala", { lang: "en-GB", o: { hour: "2-digit", hour12: false } }), 10);
-    var open = h >= OPEN_H && h < CLOSE_H;
+    var parts = {};
+    try { new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Douala", weekday: "short", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; }); } catch (e) {}
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+    var holiday = HOLIDAYS.indexOf(parts.month + "-" + parts.day) > -1;
+    var open = h >= OPEN_H && h < CLOSE_H && (day < 0 || OPEN_DAYS.indexOf(day) > -1) && !holiday;
     document.querySelectorAll(".status").forEach(function (el) {
       el.classList.toggle("is-open", open);
       var t = el.querySelector("em");
@@ -122,8 +129,11 @@
   if (par.length && !reduce) { addEventListener("scroll", parallax, { passive: true }); parallax(); }
 
   /* ---------- Vidéos : lecture à l'écran seulement ---------- */
+  // Connexion lente ou mode économie de données : on garde l'image fixe, sans télécharger la vidéo.
+  var conn = navigator.connection || {};
+  var slow = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || "");
   document.querySelectorAll("video[data-autoplay]").forEach(function (v) {
-    if (reduce) return;
+    if (reduce || slow) { v.removeAttribute("autoplay"); v.preload = "none"; return; }
     v.muted = true;
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.isIntersecting ? v.play().catch(function () {}) : v.pause(); });
@@ -211,6 +221,12 @@
     return lines.join("\n");
   }
   document.querySelectorAll("form[data-wa]").forEach(function (form) {
+    var row = form.querySelector(".send-row");
+    if (row && !form.querySelector(".consent")) {
+      var note = document.createElement("p"); note.className = "consent";
+      note.innerHTML = 'Le message est envoyé par vous, depuis WhatsApp ou votre messagerie. Ce que vous nous confiez sert uniquement à votre demande&nbsp;: <a href="confidentialite.html">confidentialité</a>.';
+      row.parentNode.insertBefore(note, row.nextSibling);
+    }
     var prev = form.querySelector(".preview");
     var up = function () { if (prev) prev.textContent = buildMessage(form); };
     form.addEventListener("input", up); form.addEventListener("change", up); up();
@@ -256,7 +272,7 @@
     "canada-visiteur": { t: "Canada · visiteur", items: [
       ["Passeport valide", "Avec des pages vierges, valide pendant tout le séjour"],
       ["Photos d'identité aux normes", "Format exigé par le Canada"],
-      ["Formulaires remplis en ligne", "Compte IRCC, on les prépare avec vous"],
+      ["Formulaires remplis en ligne", "Par vous, sur votre compte IRCC"],
       ["Relevés bancaires récents", "Preuve que vous pouvez financer le séjour"],
       ["Preuve d'activité", "Attestation de travail, registre de commerce, carte d'étudiant…"],
       ["Lettre d'invitation", "Si vous rendez visite à de la famille ou à une entreprise"],
@@ -270,7 +286,7 @@
       ["Preuve de fonds", "Frais de scolarité et frais de subsistance"],
       ["Passeport valide", ""],
       ["Diplômes et relevés de notes", "Avec traductions si nécessaire"],
-      ["Lettre d'explication", "Votre projet d'études, rédigée avec soin"],
+      ["Lettre d'explication", "Votre projet d'études, rédigée par vous"],
       ["Biométrie", "Au centre de réception des demandes"],
       ["Examen médical", "S'il est demandé"]
     ]},
