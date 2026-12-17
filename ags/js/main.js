@@ -217,7 +217,7 @@
       } else val = (el.value || "").trim();
       if (val) lines.push("• " + label + " : " + val);
     });
-    lines.push("", "Merci de me recontacter.");
+    lines.push("", form.dataset.close || "Merci de me recontacter.");
     return lines.join("\n");
   }
   document.querySelectorAll("form[data-wa]").forEach(function (form) {
